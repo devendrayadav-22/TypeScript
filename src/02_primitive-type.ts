@@ -13,14 +13,11 @@ TypeScript adds static type checking to these types
 without changing their runtime behavior.
 */
 
-// 1. STRING
-// ------------------------------------------------
-
+// 1. STRING -----------
 /*
-The string type represents textual values.
-It supports single quotes, double quotes,and template literals.
+String is a sequence of character that represents text.
+It uses double quotes, single quotes, templet literals.
 */
-
 let firstName: string = "Alex";
 let lastName: string = 'Smith';
 let fullName: string = `${firstName} ${lastName}`;
@@ -29,12 +26,9 @@ let fullName: string = `${firstName} ${lastName}`;
 
 console.log(fullName);
 
-// 2. NUMBER
-// ------------------------------------------------
+// 2. NUMBER---------------
 
 /*
-The number type represents both integer and floating-point values.
-
 TypeScript does not provide separate primitive types for integers, floats, or doubles.
 */
 
@@ -61,9 +55,7 @@ console.log(typeof Infinity); // "number"
 console.log(age, price, negative);
 console.log(hexadecimal);
 
-// 3. BOOLEAN
-// ------------------------------------------------
-
+// 3. BOOLEAN ---------------------------------------------
 /*
 The boolean type accepts only two values:
 true and false.
@@ -77,8 +69,7 @@ let isAdmin: boolean = false;
 
 console.log(isLoggedIn, isAdmin);
 
-// 4. BIGINT
-// ------------------------------------------------
+// 4. BIGINT--------------------------------------
 
 /*
 The bigint type represents integers beyond the
@@ -99,8 +90,7 @@ let result: bigint = largeNumber + 10n;
 
 console.log(result);
 
-// 5. SYMBOL
-// ------------------------------------------------
+// 5. SYMBOL---------------------------------
 
 /*
 The symbol type represents unique symbol values.
@@ -116,8 +106,7 @@ console.log(id1 === id2); // false
 
 // id1 = "id"; // Type error
 
-// 6. NULL
-// ------------------------------------------------
+// 6. NULL------------------------------------
 
 /*
 The null type represents the intentional absence
@@ -137,10 +126,7 @@ let userName: string = "Alex";
 
 console.log(emptyValue);
 
-
-// 7. UNDEFINED
-// ------------------------------------------------
-
+// 7. UNDEFINED-----------------------
 /*
 The undefined type represents an undefined value.
 
@@ -159,9 +145,7 @@ let userAge: number = 25;
 console.log(undefinedValue);
 
 
-// 8. STRICT NULL CHECKING
-// ------------------------------------------------
-
+// 8. STRICT NULL CHECKING------------------------------
 /*
 The strictNullChecks compiler option treats null
 and undefined as distinct types.
@@ -183,9 +167,7 @@ phoneNumber = "1234567890";
 phoneNumber = undefined;
 
 
-// 9. PRIMITIVE TYPES VS WRAPPER TYPES
-// ------------------------------------------------
-
+// 9. PRIMITIVE TYPES VS WRAPPER TYPES----------------------
 /*
 TypeScript provides lowercase primitive types
 and uppercase wrapper object types.
