@@ -34,7 +34,6 @@ console.log(username, age, isActive);
 
 /*
 Type inference is the ability of TypeScript to automatically determine a type based on the assigned value.
-
 Explicit type annotations are not always required.
 */
 
@@ -56,7 +55,6 @@ isAvailable = false;
 // city = 123;             // Type error
 // population = "Large";   // Type error
 // isAvailable = 1;        // Type error
-
 
 console.log(city, population, isAvailable);
 
