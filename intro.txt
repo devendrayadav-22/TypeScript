@@ -1,0 +1,61 @@
+TypeScript is an open-source programming language
+developed and maintained by Microsoft.
+
+It is a superset of JavaScript that adds optional
+static typing and additional language features.
+
+TypeScript helps developers detect type-related
+errors during development rather than discovering
+them at runtime.
+
+TypeScript code is generally compiled into JavaScript
+before execution.
+
+File extensions:
+
+JavaScript : .js
+TypeScript : .ts
+
+Basic example:
+
+let username: string = "Alex";
+let age: number = 25;
+
+Here, string and number define the expected types
+of the variables.
+
+TypeScript types are removed during compilation
+and do not exist in the generated JavaScript.
+
+//-----------------------------------------------
+
+JAVASCRIPT VS TYPESCRIPT
+
+JavaScript:
+
+- Dynamically typed language.
+- Types are associated with values at runtime.
+- Does not provide built-in static type checking.
+- Executes directly in JavaScript runtimes.
+
+TypeScript:
+
+- Supports static type checking.
+- Supports explicit type annotations.
+- Detects type-related errors during development.
+- Provides better editor support and autocompletion.
+- Supports interfaces, generics, and advanced types.
+- Can be compiled into JavaScript.
+
+JavaScript example:
+
+let age = 25;
+age = "Twenty Five";
+
+TypeScript example:
+
+let age: number = 25;
+age = "Twenty Five"; // Type error
+
+TypeScript does not replace JavaScript. It extends
+JavaScript with a static type system.
