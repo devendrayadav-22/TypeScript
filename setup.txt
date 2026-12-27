@@ -1,0 +1,389 @@
+3. TYPESCRIPT INSTALLATION
+
+Prerequisites:
+
+    - Node.js
+    - npm (Node Package Manager)
+
+Check the installed versions:
+
+    node --version
+    npm --version
+
+TypeScript can be installed in two ways:
+
+    1. Global Installation
+    2. Local Installation (Project-specific)
+
+In this section, we will create a standalone
+TypeScript project without using additional
+frameworks or libraries such as React or Express.
+
+Node.js will be used to execute the compiled
+JavaScript, while npm will manage dependencies
+and project scripts.
+
+
+--------------------------------------------------
+3.1 GLOBAL INSTALLATION
+
+Install TypeScript globally:
+
+    npm install -g typescript
+
+Check the installed TypeScript version:
+
+    tsc --version
+
+Compile an individual TypeScript file:
+
+    tsc index.ts
+
+This generates an index.js file by default.
+
+Run the generated JavaScript file:
+
+    node index.js
+
+Global installation makes the TypeScript compiler
+available across different projects.
+
+
+--------------------------------------------------
+3.2 LOCAL INSTALLATION (RECOMMENDED)
+
+Installing TypeScript locally allows each project
+to maintain its own TypeScript version.
+
+Step 1: Create a project directory.
+
+    mkdir typescript-project
+    cd typescript-project
+
+Step 2: Initialize an npm project.
+
+    npm init -y
+
+Step 3: Install TypeScript as a development dependency.
+
+    npm install -D typescript
+
+Step 4: Check the locally installed TypeScript version.
+
+    npx tsc --version
+
+Step 5: Generate the TypeScript configuration file.
+
+    npx tsc --init
+
+This command creates a tsconfig.json file.
+
+Local installation is recommended because it
+provides consistent TypeScript versions across
+development environments.
+
+
+--------------------------------------------------
+4. TYPESCRIPT COMPILER (tsc)
+
+The TypeScript Compiler (tsc) is responsible for
+type-checking TypeScript code and generating
+JavaScript output.
+
+Common compiler commands:
+
+    npx tsc --version
+
+    Displays the installed TypeScript version.
+
+    npx tsc --init
+
+    Generates a tsconfig.json file.
+
+    npx tsc
+
+    Compiles the project using tsconfig.json.
+
+    npx tsc index.ts
+
+    Compiles an individual TypeScript file.
+
+    npx tsc --watch
+
+    Watches source files and recompiles them
+    whenever changes are detected.
+
+    npx tsc --noEmit
+
+    Performs type checking without generating
+    output files.
+
+Note:
+
+    When source files are explicitly passed to tsc,
+    the tsconfig.json configuration is ignored.
+
+
+--------------------------------------------------
+5. TYPESCRIPT CONFIGURATION (tsconfig.json)
+
+The tsconfig.json file defines the compiler options
+and specifies which files belong to a TypeScript
+project.
+
+Example configuration:
+
+    {
+        "compilerOptions": {
+            "target": "ES2025",
+            "module": "NodeNext",
+            "rootDir": "./src",
+            "outDir": "./dist",
+            "strict": true,
+            "noEmitOnError": true,
+            "declaration": true,
+            "sourceMap": true
+        },
+        "include": ["src/**/*"],
+        "exclude": ["node_modules", "dist"]
+    }
+
+
+IMPORTANT COMPILER OPTIONS
+--------------------------------------------------
+
+    "target": "ES2025"
+
+    Specifies the JavaScript language version
+    used for the generated output.
+
+
+    "module": "NodeNext"
+
+    Uses module behavior compatible with modern
+    Node.js environments.
+
+
+    "rootDir": "./src"
+
+    Specifies the root directory of the TypeScript
+    source files for determining the output structure.
+
+
+    "outDir": "./dist"
+
+    Specifies the directory where generated
+    output files are stored.
+
+
+    "strict": true
+
+    Enables strict type-checking options.
+
+
+    "noEmitOnError": true
+
+    Prevents output files from being generated
+    when compilation errors are detected.
+
+
+    "declaration": true
+
+    Generates TypeScript declaration files (.d.ts).
+
+    Declaration files describe type information
+    without containing implementation code.
+
+    This option is especially useful when creating
+    reusable libraries and packages.
+
+
+    "sourceMap": true
+
+    Generates source map files (.js.map), which
+    help debug the original TypeScript source code.
+
+
+    "include": ["src/**/*"]
+
+    Specifies the files to include in the project.
+
+
+    "exclude": ["node_modules", "dist"]
+
+    Excludes these directories from file discovery
+    through the include option.
+
+
+6. PROJECT STRUCTURE
+--------------------------------------------------
+
+    typescript-project/
+    |-- node_modules/
+    |-- src/
+    |   |-- index.ts
+    |-- dist/
+    |   |-- index.js
+    |   |-- index.d.ts
+    |   |-- index.js.map
+    |-- package.json
+    |-- package-lock.json
+    |-- tsconfig.json
+    |-- .gitignore
+
+The src directory contains the original TypeScript
+source files.
+
+The dist directory contains the generated output
+files and is created during compilation.
+
+Declaration and source map files are generated
+only when their corresponding compiler options
+are enabled.
+
+
+7. COMPILING AND RUNNING TYPESCRIPT
+--------------------------------------------------
+
+Step 1: Create a file inside the src directory.
+
+    src/index.ts
+
+Step 2: Write TypeScript code.
+
+    const message: string = "Hello, TypeScript!";
+    console.log(message);
+
+Step 3: Compile the project.
+
+    npx tsc
+
+The TypeScript compiler reads tsconfig.json,
+performs type checking, and generates output
+files in the dist directory.
+
+Step 4: Execute the compiled JavaScript.
+
+    node dist/index.js
+
+Output:
+
+    Hello, TypeScript!
+
+
+COMPILATION WORKFLOW
+--------------------------------------------------
+
+    TypeScript Source Code (.ts)
+                |
+                v
+    TypeScript Compiler (tsc)
+                |
+                v
+    Generated JavaScript (.js)
+                |
+                v
+    Node.js Runtime
+                |
+                v
+             Output
+
+TypeScript compilation and JavaScript execution
+are two separate processes.
+
+
+8. ADDING NPM SCRIPTS
+--------------------------------------------------
+
+Add the following scripts inside package.json:
+
+    "scripts": {
+        "build": "tsc",
+        "start": "node dist/index.js",
+        "dev": "tsc --watch",
+        "typecheck": "tsc --noEmit"
+    }
+
+Available commands:
+
+    npm run build
+
+    Compiles the TypeScript project.
+
+
+    npm start
+
+    Executes the compiled JavaScript file.
+
+
+    npm run dev
+
+    Watches TypeScript files and automatically
+    recompiles them whenever changes are detected.
+
+
+    npm run typecheck
+
+    Performs type checking without generating
+    output files.
+
+Note:
+
+    Watch mode automatically recompiles the code
+    but does not execute the generated JavaScript.
+
+    npm scripts can access locally installed
+    executables without requiring the npx prefix.
+
+
+9. NODE.JS TYPE DEFINITIONS
+--------------------------------------------------
+
+When using Node.js-specific APIs, such as process,
+Buffer, or built-in modules, install Node.js type
+definitions as a development dependency:
+
+    npm install -D @types/node
+
+Add or update the types option inside
+compilerOptions in tsconfig.json:
+
+    "types": ["node"]
+
+This allows TypeScript to recognize Node.js-specific
+types and APIs during development.
+
+Type definitions provide type information and
+do not add runtime functionality.
+
+
+10. GITIGNORE
+--------------------------------------------------
+
+Create a .gitignore file in the project root
+directory and add the following entries:
+
+    node_modules/
+    dist/
+
+Dependencies and generated output files generally
+do not need to be committed to GitHub.
+
+The following files should be committed:
+
+    - TypeScript source files
+    - package.json
+    - package-lock.json
+    - tsconfig.json
+    - .gitignore
+    - Documentation files
+
+After cloning the repository, dependencies can
+be restored using:
+
+    npm ci
+
+The project can then be compiled and executed:
+
+    npm run build
+    npm start
