@@ -1,0 +1,166 @@
+==================================================
+               MODULE CONFIGURATION
+==================================================
+
+
+1. MODULE RESOLUTION
+--------------------------------------------------
+
+Module resolution is the process TypeScript uses
+to locate imported modules and their corresponding
+source files or type declarations.
+
+Common module resolution strategies:
+
+    NodeNext
+    Node16
+    Bundler
+
+NodeNext:
+
+    Models modern Node.js module resolution
+    behavior, including ESM and CommonJS.
+
+Node16:
+
+    Models Node.js 16 module resolution behavior.
+
+Bundler:
+
+    Models module resolution used by modern
+    bundlers such as Vite and webpack.
+
+
+2. ESM AND COMMONJS
+--------------------------------------------------
+
+Node.js supports two major module systems:
+
+    ECMAScript Modules (ESM)
+    CommonJS (CJS)
+
+ESM uses:
+
+    import
+    export
+
+CommonJS uses:
+
+    require()
+    module.exports
+
+With NodeNext, TypeScript determines the module
+format using file extensions and the nearest
+package.json configuration.
+
+File extensions:
+
+    .ts  -> .js
+    .mts -> .mjs (ESM)
+    .cts -> .cjs (CommonJS)
+
+
+3. PACKAGE.JSON CONFIGURATION
+--------------------------------------------------
+
+To use ESM in the current Node.js project,
+add the following property to package.json:
+
+    "type": "module"
+
+This tells Node.js to interpret .js files within
+the package as ECMAScript modules.
+
+Without this setting, NodeNext generally treats
+ordinary .ts files in the package as CommonJS.
+
+
+4. PATH ALIASES
+--------------------------------------------------
+
+Path aliases allow developers to use shorter
+and more readable module import paths.
+
+Example tsconfig.json configuration:
+
+    "paths": {
+        "@types/*": ["./src/types/*"],
+        "@utils/*": ["./src/utils/*"]
+    }
+
+Instead of:
+
+    import { helper } from "../../utils/helper.js";
+
+An alias may allow:
+
+    import { helper } from "@utils/helper";
+
+IMPORTANT:
+
+    TypeScript paths only affect TypeScript's
+    module resolution.
+
+    The compiler does not automatically rewrite
+    these aliases in the generated JavaScript.
+
+    Node.js, a bundler, or another runtime tool
+    must also support the configured aliases.
+
+For standalone Node.js projects, relative imports
+are simpler. Node.js package.json imports with
+#-prefixed aliases are another native option.
+
+
+5. IMPORTANT COMPILER OPTIONS
+--------------------------------------------------
+
+    "module": "NodeNext"
+
+    Determines the module behavior of the project.
+
+
+    "moduleResolution": "NodeNext"
+
+    Uses modern Node.js module resolution.
+
+
+    "verbatimModuleSyntax": true
+
+    Preserves non-type module syntax and removes
+    explicit type-only imports and exports.
+
+
+    "isolatedModules": true
+
+    Reports constructs that cannot be safely
+    processed by single-file transpilers.
+
+
+    "strict": true
+
+    Enables strict type-checking options.
+
+
+    "noUncheckedIndexedAccess": true
+
+    Adds undefined to unchecked indexed access
+    types where a value may not exist.
+
+
+    "exactOptionalPropertyTypes": true
+
+    Distinguishes an absent optional property
+    from a property explicitly set to undefined.
+
+
+    "noImplicitOverride": true
+
+    Requires explicit override modifiers for
+    applicable inherited class members.
+
+
+    "skipLibCheck": true
+
+    Skips type checking of declaration files,
+    which can improve compilation performance.
